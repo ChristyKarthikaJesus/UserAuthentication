@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elsha Portal | Secure Access</title>
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Toast Notification Overlay -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="app-container">
+    <!-- AUTHENTICATION SCREEN -->
+    <section id="auth-section" class="auth-section active">
+      <div class="auth-card" id="login-card">
+        
+        <!-- Branding Area -->
+        <div class="brand-container">
+          <div class="brand-logo">
+            <i data-lucide="activity" class="brand-icon"></i>
+          </div>
+          <span class="brand-name">Elsha Portal</span>
+        </div>
+
+        <div class="auth-header">
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Enter your credentials to access your terminal</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <!-- Email Input Group -->
+          <div class="input-group">
+            <label for="email-input" class="input-label">Email Address</label>
+            <div class="input-wrapper">
+              <i data-lucide="mail" class="input-icon-left"></i>
+              <input 
+                type="email" 
+                id="email-input" 
+                placeholder="name@company.com" 
+                autocomplete="email"
+                required
+              >
+            </div>
+            <div class="error-msg-container" id="email-error-container">
+              <i data-lucide="alert-circle" class="error-icon"></i>
+              <span id="email-error-text">Please enter a valid email.</span>
+            </div>
+          </div>
+
+          <!-- Password Input Group -->
+          <div class="input-group">
+            <div class="label-row">
+              <label for="password-input" class="input-label">Password</label>
+              <a href="#" id="forgot-password-link" class="helper-link">Forgot password?</a>
+            </div>
+            <div class="input-wrapper">
+              <i data-lucide="lock" class="input-icon-left"></i>
+              <input 
+                type="password" 
+                id="password-input" 
+                placeholder="••••••••" 
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" id="toggle-password" class="input-icon-right-btn" aria-label="Toggle password visibility">
+                <i data-lucide="eye" id="eye-icon"></i>
+              </button>
+            </div>
+            <div class="error-msg-container" id="password-error-container">
+              <i data-lucide="alert-circle" class="error-icon"></i>
+              <span id="password-error-text">Incorrect password. Please try again.</span>
+            </div>
+          </div>
+
+          <!-- Remember Me & Helpers -->
+          <div class="form-row">
+            <label class="checkbox-container">
+              <input type="checkbox" id="remember-me" checked>
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Keep me logged in</span>
+            </label>
+          </div>
+
+          <!-- Login CTA Button -->
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-submit">
+            <span class="btn-text">Login</span>
+            <span class="spinner" id="btn-spinner"></span>
+          </button>
+        </form>
+
+        <!-- Sign Up Prompt -->
+        <div class="signup-prompt">
+          <span>Don't have an account?</span>
+          <a href="#" id="signup-link" class="helper-link-bold">Sign up</a>
+        </div>
+
+        <footer class="auth-footer">
+          <p><i data-lucide="shield-check" class="footer-shield-icon"></i> Secured by Nexus Auth SSO</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- PROTECTED DASHBOARD SCREEN -->
+    <section id="dashboard-section" class="dashboard-section">
+      <header class="dash-header">
+        <div class="dash-brand">
+          <div class="dash-logo">
+            <i data-lucide="activity"></i>
+          </div>
+          <div>
+            <h2 class="dash-title">Nexus Operations</h2>
+            <p class="dash-status"><span class="pulse-indicator"></span> System active</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="live-time" class="live-time"></span>
+          <button id="logout-btn" class="btn btn-secondary">
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Stat Card 1 -->
+        <div class="dash-card stat-card">
+          <div class="stat-header">
+            <span class="stat-title">System Status</span>
+            <div class="stat-icon-wrapper success">
+              <i data-lucide="cpu"></i>
+            </div>
+          </div>
+          <div class="stat-value">99.98%</div>
+          <div class="stat-meta">
+            <span class="trend positive"><i data-lucide="arrow-up-right"></i> +0.02%</span>
+            <span>Uptime this month</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="dash-card stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Connected Sessions</span>
+            <div class="stat-icon-wrapper info">
+              <i data-lucide="users"></i>
+            </div>
+          </div>
+          <div class="stat-value">1 Active</div>
+          <div class="stat-meta">
+            <span class="trend neutral">Current IP</span>
+            <span id="client-ip-text">127.0.0.1</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="dash-card stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Security Core</span>
+            <div class="stat-icon-wrapper secure">
+              <i data-lucide="shield"></i>
+            </div>
+          </div>
+          <div class="stat-value">Robust</div>
+          <div class="stat-meta">
+            <span class="trend positive"><i data-lucide="check"></i> Audited</span>
+            <span>SSL encrypted</span>
+          </div>
+        </div>
+
+        <!-- Interactive Settings Panel -->
+        <div class="dash-card main-panel col-span-2">
+          <h3 class="panel-title"><i data-lucide="sliders"></i> Operations Control</h3>
+          <p class="panel-subtitle">Simulate authentication behaviors and log execution cycles.</p>
+
+          <div class="interactive-sandbox">
+            <div class="control-row">
+              <div class="control-col">
+                <label class="control-label">Delay Response</label>
+                <select id="delay-selector" class="custom-select">
+                  <option value="200">Fast (200ms)</option>
+                  <option value="800" selected>Standard (800ms)</option>
+                  <option value="2000">Heavy Load (2000ms)</option>
+                </select>
+              </div>
+              <div class="control-col">
+                <label class="control-label">Verification Tasks</label>
+                <button id="rotate-key-btn" class="btn btn-primary">
+                  <i data-lucide="refresh-cw"></i>
+                  <span>Rotate Auth Token</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-header">
+                <span>Session Activity Log</span>
+                <button id="clear-logs" class="console-clear">Clear</button>
+              </div>
+              <div id="console-logs" class="console-content">
+                <div class="log-line system">[SYSTEM] Secure workspace successfully mounted.</div>
+                <div class="log-line info">[INFO] Auth token initialized. Ready for operations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Info Panel -->
+        <div class="dash-card side-panel">
+          <h3 class="panel-title"><i data-lucide="info"></i> Account Context</h3>
+          <ul class="audit-list">
+            <li>
+              <span class="audit-label">Logged Account</span>
+              <span id="audit-email" class="audit-val">charles@nexus.com</span>
+            </li>
+            <li>
+              <span class="audit-label">Session Key</span>
+              <span id="audit-session-id" class="audit-val">nexus_...</span>
+            </li>
+            <li>
+              <span class="audit-label">Security Tier</span>
+              <span class="audit-val badge badge-high">Tier 1</span>
+            </li>
+            <li>
+              <span class="audit-label">Environment</span>
+              <span class="audit-val">Sandbox</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
